@@ -1,0 +1,81 @@
+# Students & Grades Microservices — Docker Compose Orchestration
+
+# Defines 3 containers on a shared bridge network:
+#   sqlserver   — SQL Server 2022 database engine
+#   students-mvc — Student management MVC + REST API
+#   grades-mvc  — Grade management MVC (consumes students API)
+
+# version: "3.9"
+
+services:
+
+  # ── SQL Server 2022 ────────────────────────────────────────────────────────────
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Reham@1234"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - student-network
+    # healthcheck:
+    #   test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Reham@1234' -Q 'SELECT 1' -No -C || exit 1"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 10
+    #   start_period: 30s
+
+  # ── Students Microservice MVC App + REST API ──────────────────────────────────────────────────────
+  students-mvc:
+    build:
+      context: ./SchoolPortal.Students
+      dockerfile: Dockerfile
+    container_name: students-mvc
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Docker"              # Loads appsettings.Docker.json
+      ASPNETCORE_URLS: "http://+:8080"               # Listen on port 8080 inside the container
+      # Override connection string to use the sqlserver service name (not localhost!)
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=DockerStudentPortalDb;User ID=sa;Password=Reham@1234;TrustServerCertificate=True;"
+    depends_on:
+      - sqlserver
+    networks:
+      - student-network
+    restart: on-failure
+
+  # ── Grades Microservice MVC App ────────────────────────────────────────────────────────
+  grades-mvc:
+    build:
+      context: ./SchoolPortal.Grades
+      dockerfile: Dockerfile
+    container_name: grades-mvc
+    ports:
+      - "5002:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Docker"
+      ASPNETCORE_URLS: "http://+:8080"
+      # Override connection string — uses GradesDb (separate database from StudentsDb)
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=DockerGradePortalDb;User Id=sa;Password=Reham@1234;TrustServerCertificate=True;"
+      # Override Students service URL — use Docker service name, NOT localhost
+      StudentsApi__BaseUrl: "http://students-mvc:8080"  # Internal Docker DNS name for student service
+
+    depends_on:
+      - sqlserver
+      - students-mvc
+    networks:
+      - student-network
+    restart: on-failure
+
+# # ── Named Volume (data persists across docker compose down/up) ───────────
+volumes:
+  sqlserver-data:
+
+# # ── Custom Network (containers find each other by service name) ──────────
+networks:
+  student-network:
+    driver: bridge

@@ -1,0 +1,130 @@
+/* ============================================================
+   Layout — site-wide header, nav, footer, and container
+   Add these rules to the bottom of grades.css (or keep as
+   a separate wwwroot/css/layout.css and link it in _Layout)
+   ============================================================ */
+
+/* ── Site header ────────────────────────────────────────────── */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--clr-border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+
+.site-header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+/* ── Brand ──────────────────────────────────────────────────── */
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--clr-text-1);
+    text-decoration: none;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+}
+
+.site-brand:hover {
+    color: var(--clr-primary);
+    text-decoration: none;
+}
+
+.brand-icon {
+    color: var(--clr-primary);
+}
+
+/* ── Nav ────────────────────────────────────────────────────── */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-link {
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--clr-text-2);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+}
+
+.nav-link:hover {
+    background: var(--clr-bg);
+    color: var(--clr-text-1);
+    text-decoration: none;
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    background: var(--clr-primary-lt);
+    color: var(--clr-primary);
+}
+
+.site-header__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── Main content area ──────────────────────────────────────── */
+.site-main {
+    min-height: calc(100vh - 60px - 56px);
+    padding: 32px 0;
+}
+
+.site-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.site-footer {
+    border-top: 1px solid var(--clr-border);
+    background: var(--clr-surface);
+}
+
+.site-footer__inner {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .8rem;
+    color: var(--clr-text-3);
+}
+
+.site-footer__inner a {
+    color: var(--clr-text-3);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.site-footer__inner a:hover {
+    color: var(--clr-primary);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .site-header__inner { padding: 0 16px; gap: 16px; }
+    .site-main { padding: 20px 0; }
+    .site-container { padding: 0 16px; }
+}

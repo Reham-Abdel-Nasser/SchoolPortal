@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Reset & base ─────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --bg:        #f5f5f7;
+            --surface:   #ffffff;
+            --surface-2: #fafafa;
+            --border:    #e5e7eb;
+            --border-2:  #d1d5db;
+            --text-1:    #111827;
+            --text-2:    #6b7280;
+            --text-3:    #9ca3af;
+            --accent:    #2563eb;
+            --accent-h:  #1d4ed8;
+            --accent-s:  rgba(37,99,235,0.08);
+            --accent-sm: rgba(37,99,235,0.12);
+            --success:   #16a34a;
+            --success-s: rgba(22,163,74,0.08);
+            --danger:    #dc2626;
+            --danger-s:  rgba(220,38,38,0.08);
+            --warning:   #d97706;
+            --warning-s: rgba(217,119,6,0.08);
+            --radius:    10px;
+            --radius-sm: 6px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow:    0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Geist', system-ui, sans-serif;
+            color: var(--text-1);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Navbar ───────────────────────────────────── */
+        .glass-nav {
+            background: rgba(255,255,255,0.85) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border) !important;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 !important;
+        }
+
+        .glass-nav .container {
+            height: 56px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1rem !important;
+            font-weight: 600 !important;
+            color: var(--text-1) !important;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .brand-dot {
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .nav-link {
+            font-size: 0.865rem !important;
+            font-weight: 500 !important;
+            color: var(--text-2) !important;
+            padding: 6px 12px !important;
+            border-radius: var(--radius-sm);
+            transition: color 0.15s, background 0.15s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover { color: var(--text-1) !important; background: #f3f4f6; }
+
+        .nav-link.active-link {
+            color: var(--accent) !important;
+            background: var(--accent-s);
+        }
+
+        /* ── Page wrapper ─────────────────────────────── */
+        .container { max-width: 1080px !important; }
+
+        /* ── Card ─────────────────────────────────────── */
+        .glass-card-main {
+            background: var(--surface) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 14px !important;
+            box-shadow: var(--shadow) !important;
+            overflow: hidden;
+        }
+
+        /* ── Table ────────────────────────────────────── */
+        .glass-table-view {
+            width: 100%;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+        }
+
+        .glass-table-view thead tr {
+            background: var(--surface-2) !important;
+            border-bottom: 1px solid var(--border) !important;
+        }
+
+        .glass-table-view th {
+            color: var(--text-2) !important;
+            font-size: 0.75rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.06em !important;
+            padding: 12px 18px !important;
+            border: none !important;
+            white-space: nowrap;
+        }
+
+        .glass-table-view tr td {
+            background: transparent !important;
+            border-top: 1px solid var(--border) !important;
+            border-bottom: none !important;
+            padding: 14px 18px !important;
+            font-size: 0.875rem;
+            color: var(--text-1);
+            transition: background 0.15s;
+        }
+
+        .glass-table-view tbody tr:hover td {
+            background: #f9fafb !important;
+            transform: none !important;
+        }
+
+        /* ── Avatar ───────────────────────────────────── */
+        .sp-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-s);
+            border: 1.5px solid rgba(37,99,235,0.15);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-family: 'Geist', sans-serif;
+        }
+
+        .sp-avatar-lg {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--accent-s);
+            border: 2px solid rgba(37,99,235,0.15);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ── Pill badge ───────────────────────────────── */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+
+        .pill-green {
+            background: var(--success-s);
+            color: var(--success);
+            border: 1px solid rgba(22,163,74,0.2);
+        }
+
+        .pill-blue {
+            background: var(--accent-s);
+            color: var(--accent);
+            border: 1px solid rgba(37,99,235,0.15);
+        }
+
+        /* ── Action link buttons ──────────────────────── */
+        .act-btn {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-2);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .act-btn:hover { border-color: var(--border-2); color: var(--text-1); background: var(--surface-2); }
+        .act-btn.blue  { color: var(--accent); border-color: rgba(37,99,235,0.2); background: var(--accent-s); }
+        .act-btn.blue:hover  { background: var(--accent-sm); border-color: rgba(37,99,235,0.35); }
+        .act-btn.red   { color: var(--danger); border-color: rgba(220,38,38,0.2); background: var(--danger-s); }
+        .act-btn.red:hover   { background: rgba(220,38,38,0.14); border-color: rgba(220,38,38,0.35); }
+
+        /* ── Primary button ───────────────────────────── */
+        .btn-neon-primary {
+            background: var(--accent) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            font-size: 0.875rem !important;
+            border: none !important;
+            border-radius: var(--radius) !important;
+            padding: 10px 20px !important;
+            box-shadow: 0 1px 3px rgba(37,99,235,0.3), 0 0 0 1px rgba(37,99,235,0.1) !important;
+            transition: all 0.15s !important;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-neon-primary:hover {
+            background: var(--accent-h) !important;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.35), 0 0 0 1px rgba(37,99,235,0.15) !important;
+            transform: translateY(-1px) !important;
+            color: #fff !important;
+        }
+
+        /* ── Danger button ────────────────────────────── */
+        .btn-danger-solid {
+            background: var(--danger) !important;
+            color: #fff !important;
+            font-weight: 600 !important;
+            font-size: 0.875rem !important;
+            border: none !important;
+            border-radius: var(--radius) !important;
+            padding: 10px 20px !important;
+            box-shadow: 0 1px 3px rgba(220,38,38,0.3) !important;
+            transition: all 0.15s !important;
+            cursor: pointer;
+        }
+
+        .btn-danger-solid:hover {
+            background: #b91c1c !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* ── Ghost button ─────────────────────────────── */
+        .btn-ghost {
+            background: transparent !important;
+            color: var(--text-2) !important;
+            font-weight: 500 !important;
+            font-size: 0.875rem !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius) !important;
+            padding: 10px 20px !important;
+            transition: all 0.15s !important;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-2) !important;
+            border-color: var(--border-2) !important;
+            color: var(--text-1) !important;
+        }
+
+        /* ── Form inputs ──────────────────────────────── */
+        .glass-input-field {
+            background: var(--surface) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius-sm) !important;
+            color: var(--text-1) !important;
+            font-size: 0.875rem !important;
+            padding: 9px 12px !important;
+            font-family: 'Geist', sans-serif !important;
+            transition: border-color 0.15s, box-shadow 0.15s !important;
+            width: 100%;
+        }
+
+        .glass-input-field::placeholder { color: var(--text-3) !important; }
+
+        .glass-input-field:focus {
+            outline: none !important;
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1) !important;
+            background: var(--surface) !important;
+        }
+
+        .glass-input-field[type="date"]::-webkit-calendar-picker-indicator {
+            opacity: 0.5;
+            cursor: pointer;
+        }
+
+        .form-label {
+            font-size: 0.8rem !important;
+            font-weight: 500 !important;
+            color: var(--text-1) !important;
+            margin-bottom: 6px !important;
+        }
+
+        .text-danger.small { font-size: 0.78rem !important; color: var(--danger) !important; }
+
+        .alert.alert-danger {
+            background: var(--danger-s) !important;
+            border: 1px solid rgba(220,38,38,0.2) !important;
+            border-radius: var(--radius-sm) !important;
+            color: var(--danger) !important;
+            font-size: 0.82rem !important;
+        }
+
+        /* ── Section header ───────────────────────────── */
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-1);
+            letter-spacing: -0.3px;
+            margin: 0;
+        }
+
+        .section-sub {
+            font-size: 0.83rem;
+            color: var(--text-2);
+            margin: 3px 0 0;
+        }
+
+        /* ── Back link ────────────────────────────────── */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-2);
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 5px 0;
+            transition: color 0.15s;
+        }
+
+        .btn-back:hover { color: var(--text-1); }
+
+        .btn-back svg { transition: transform 0.15s; }
+        .btn-back:hover svg { transform: translateX(-2px); }
+
+        /* ── Detail row ───────────────────────────────── */
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+        .detail-row dt { color: var(--text-2); font-weight: 500; margin: 0; }
+        .detail-row dd { color: var(--text-1); font-weight: 500; margin: 0; text-align: right; }
+
+        /* ── Danger zone card ─────────────────────────── */
+        .danger-zone-card {
+            background: var(--surface) !important;
+            border: 1px solid rgba(220,38,38,0.25) !important;
+            border-radius: 14px !important;
+            box-shadow: 0 4px 12px rgba(220,38,38,0.06) !important;
+        }
+
+        .danger-payload {
+            background: var(--danger-s);
+            border: 1px solid rgba(220,38,38,0.15);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            font-size: 0.82rem;
+        }
+
+        /* ── Mono font for IDs ────────────────────────── */
+        .mono { font-family: 'Geist Mono', monospace; font-size: 0.78rem; color: var(--text-2); }
+
+        /* ── Footer ───────────────────────────────────── */
+        .footer-wrap {
+            border-top: 1px solid var(--border);
+            padding: 18px 0;
+            margin-top: 60px;
+            font-size: 0.78rem;
+            color: var(--text-3);
+        }
+
+        /* ── Scrollbar ────────────────────────────────── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm glass-nav mb-4">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <div class="brand-dot">✦</div>
+                    Academy Portal
+                </a>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-auto justify-content-end gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Students" asp-action="Index">Students</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-5 fade-up">
+            @RenderBody()
+        </main>
+    </div>
+    <div class="container">
+        <footer class="footer-wrap d-flex justify-content-between">
+            <span>&copy; @DateTime.Now.Year — Academy Portal</span>
+            <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none" style="color:inherit">Privacy</a>
+        </footer>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

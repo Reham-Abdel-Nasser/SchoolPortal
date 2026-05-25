@@ -1,0 +1,76 @@
+@model GradeDetailViewModel
+
+@{
+    ViewData["Title"] = "Grade Details";
+}
+
+<div class="page-header">
+    <div class="page-header__content">
+        <div>
+            <h1 class="page-title">Grade Details</h1>
+            <p class="page-subtitle">Full information for this grade entry</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+            </svg>
+            Back to List
+        </a>
+    </div>
+</div>
+
+<div class="details-card">
+    <div class="details-hero">
+        <div class="details-avatar">@Model?.StudentName?.Substring(0, 1).ToUpper()</div>
+        <div class="details-hero__info">
+            <h2 class="details-name">@Html.DisplayFor(model => model.StudentName)</h2>
+            <span class="details-subject">@Html.DisplayFor(model => model.CourseName)</span>
+        </div>
+        @{
+            var score = Model?.Score ?? 0;
+            var badgeClass = score >= 90 ? "badge-success" :
+                             score >= 75 ? "badge-info" :
+                             score >= 60 ? "badge-warning" : "badge-danger";
+            var letterGrade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 70 ? "C" : score >= 60 ? "D" : "F";
+        }
+        <div class="score-display @badgeClass">
+            <span class="score-value">@score</span>
+            <span class="score-letter">@letterGrade</span>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="detail-item">
+            <span class="detail-label">@Html.DisplayNameFor(model => model.StudentName)</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.StudentName)</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">@Html.DisplayNameFor(model => model.CourseName)</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.CourseName)</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">@Html.DisplayNameFor(model => model.Score)</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.Score)</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">@Html.DisplayNameFor(model => model.GradeDate)</span>
+            <span class="detail-value">@Html.DisplayFor(model => model.GradeDate)</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+            </svg>
+            Edit
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+            </svg>
+            Delete
+        </a>
+    </div>
+</div>

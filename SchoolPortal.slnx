@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SchoolPortal.Grades/SchoolPortal.Grades.csproj" Id="cd30dbca-e7df-4b7e-a0cf-08c4fab8fcae" />
+  <Project Path="SchoolPortal.Students/SchoolPortal.Students.csproj" />
+</Solution>
