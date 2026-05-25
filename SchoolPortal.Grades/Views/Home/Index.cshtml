@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-hero">
+    <div class="home-hero__text">
+        <h1 class="home-title">Welcome to <span class="home-title--accent">GradeBook</span></h1>
+        <p class="home-desc">A simple, clean way to record and track student grades across all subjects.</p>
+        <div class="home-actions">
+            <a asp-controller="Grades" asp-action="Index" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6v7zm1.5.5A.5.5 0 0 1 1 13V6a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-13z"/>
+                </svg>
+                View All Grades
+            </a>
+            <a asp-controller="Grades" asp-action="Create" class="btn btn-outline">Add a Grade</a>
+        </div>
+    </div>
+    <div class="home-hero__visual">
+        <div class="stat-card">
+            <span class="stat-label">Quick Actions</span>
+            <div class="quick-links">
+                <a asp-controller="Grades" asp-action="Index" class="quick-link">
+                    <div class="quick-link__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M2.5 3.5a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-11zm2-2a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zM0 13a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 16 13V6a1.5 1.5 0 0 0-1.5-1.5h-13A1.5 1.5 0 0 0 0 6v7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="quick-link__title">All Grades</span>
+                        <span class="quick-link__desc">Browse grade records</span>
+                    </div>
+                </a>
+                <a asp-controller="Grades" asp-action="Create" class="quick-link">
+                    <div class="quick-link__icon quick-link__icon--green">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="quick-link__title">Add Grade</span>
+                        <span class="quick-link__desc">Record a new grade</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

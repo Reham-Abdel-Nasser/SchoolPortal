@@ -1,0 +1,43 @@
+﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    // Custom JS tool to inject glassmorphic styling into runtime validation states
+    $(function () {
+        const defaultOptions = {
+            validClass: "is-valid",
+            errorClass: "is-invalid",
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass(errorClass).removeClass(validClass);
+                $(element).closest('.form-group, .mb-3').find('.form-label').css('color', '#ef4444');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass(errorClass).addClass(validClass);
+                $(element).closest('.form-group, .mb-3').find('.form-label').css('color', 'rgba(255, 255, 255, 0.5)');
+            }
+        };
+
+        $.validator.setDefaults(defaultOptions);
+        $.validator.unobtrusive.options = defaultOptions;
+    });
+</script>
+
+<style>
+    /* Styling for validation state changes over the glass theme inputs */
+    .glass-input-field.is-invalid {
+        border-color: rgba(239, 68, 68, 0.6) !important;
+        background: rgba(239, 68, 68, 0.05) !important;
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+    }
+    .glass-input-field.is-valid {
+        border-color: rgba(34, 197, 94, 0.4) !important;
+        background: rgba(34, 197, 94, 0.02) !important;
+    }
+    .text-danger.small {
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        margin-top: 6px;
+        color: #f87171 !important;
+        text-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+    }
+</style>

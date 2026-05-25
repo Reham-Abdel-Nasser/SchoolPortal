@@ -1,0 +1,78 @@
+@model Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="mb-4 mt-4">
+    <a asp-action="Index" class="btn-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+        </svg>
+        Back to Students
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-xl-6 col-lg-7 col-md-10">
+
+        <div class="glass-card-main">
+            <!-- Card header -->
+            <div class="px-4 py-4" style="border-bottom: 1px solid var(--border)">
+                <h2 class="section-title" style="font-size:1.15rem">Academic Registration</h2>
+                <p class="section-sub" style="font-size:0.8rem">Complete the fields below to open a new student file</p>
+            </div>
+
+            <!-- Form -->
+            <div class="p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger bg-danger bg-opacity-10 border-0 text-white small mb-4"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="FirstName" class="form-label">First Name</label>
+                            <input asp-for="FirstName" class="form-control glass-input-field" placeholder="E.g. Reham" />
+                            <span asp-validation-for="FirstName" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label">Last Name</label>
+                            <input asp-for="LastName" class="form-control glass-input-field" placeholder="E.g. Abd-Elnasser" />
+                            <span asp-validation-for="LastName" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Email" class="form-label">Official Email Address</label>
+                            <input asp-for="Email" class="form-control glass-input-field" type="email" placeholder="student@academy.edu" />
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                            <input asp-for="DateOfBirth" class="form-control glass-input-field" type="date" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="EnrollmentDate" class="form-label">Enrollment Date</label>
+                            <input asp-for="EnrollmentDate" class="form-control glass-input-field" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="EnrollmentDate" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn-neon-primary flex-grow-1 py-2">
+                            Commit to Database
+                        </button>
+                        <a asp-action="Index" class="btn-ghost">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
