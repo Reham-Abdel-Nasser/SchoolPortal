@@ -2,438 +2,194 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<style>
-    .dash-hero {
-        background: linear-gradient(135deg, #1e3a5f 0%, #1a2744 50%, #1e1b4b 100%);
-        border-radius: 16px;
-        padding: 40px 44px;
-        position: relative;
-        overflow: hidden;
-        border: 1px solid rgba(255,255,255,0.07);
-    }
+<!-- ═══════════════════ PAGE HEADER ═══════════════════ -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Good morning, Admin 👋</h2>
+        <p class="sp-page-header__subtitle">Here's what's happening at your school today.</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <span class="sp-date-badge">
+            <i class="fa-regular fa-calendar me-2"></i>@DateTime.Now.ToString("dddd, MMMM d, yyyy")
+        </span>
+    </div>
+</div>
 
-        .dash-hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 80% 50%, rgba(99,102,241,0.18) 0%, transparent 55%), radial-gradient(circle at 20% 80%, rgba(37,99,235,0.12) 0%, transparent 50%);
-            pointer-events: none;
-        }
+<!-- ═══════════════════ STAT CARDS ═══════════════════ -->
+<div class="row g-4 mb-4">
 
-        .dash-hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.6), transparent);
-        }
-
-    .hero-emoji {
-        position: absolute;
-        right: 44px;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 96px;
-        opacity: 0.07;
-        pointer-events: none;
-        user-select: none;
-    }
-
-    .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(99,102,241,0.15);
-        border: 1px solid rgba(99,102,241,0.3);
-        color: #a5b4fc;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        padding: 4px 12px;
-        border-radius: 100px;
-        margin-bottom: 16px;
-    }
-
-        .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #6ee7b7;
-            box-shadow: 0 0 6px #6ee7b7;
-            animation: pdot 2s ease-in-out infinite;
-        }
-
-    .hero-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #f1f5f9;
-        letter-spacing: -.5px;
-        line-height: 1.2;
-        margin: 0 0 10px;
-    }
-
-    .hero-sub {
-        font-size: .9rem;
-        color: rgba(255,255,255,.45);
-        max-width: 480px;
-        line-height: 1.6;
-        margin: 0 0 24px;
-    }
-
-    .hero-btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #4f46e5;
-        color: #fff;
-        font-size: .85rem;
-        font-weight: 600;
-        padding: 10px 20px;
-        border-radius: 9px;
-        border: none;
-        text-decoration: none;
-        transition: all .15s;
-        box-shadow: 0 2px 12px rgba(79,70,229,.4);
-    }
-
-        .hero-btn-primary:hover {
-            background: #4338ca;
-            color: #fff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 20px rgba(79,70,229,.5);
-        }
-
-    .hero-btn-ghost {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(255,255,255,.06);
-        color: rgba(255,255,255,.6);
-        font-size: .85rem;
-        font-weight: 500;
-        padding: 10px 20px;
-        border-radius: 9px;
-        border: 1px solid rgba(255,255,255,.1);
-        text-decoration: none;
-        transition: all .15s;
-    }
-
-        .hero-btn-ghost:hover {
-            background: rgba(255,255,255,.1);
-            color: rgba(255,255,255,.9);
-        }
-
-    /* stats */
-    .stat-grid {
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 14px;
-        margin-top: 20px;
-    }
-
-    .stat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 20px;
-        position: relative;
-        overflow: hidden;
-        transition: box-shadow .2s, transform .2s;
-    }
-
-        .stat-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            border-radius: 12px 12px 0 0;
-        }
-
-        .stat-card.blue::before {
-            background: linear-gradient(90deg,#2563eb,#60a5fa);
-        }
-
-        .stat-card.green::before {
-            background: linear-gradient(90deg,#16a34a,#4ade80);
-        }
-
-        .stat-card.indigo::before {
-            background: linear-gradient(90deg,#4f46e5,#a78bfa);
-        }
-
-    .stat-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        margin-bottom: 14px;
-    }
-
-        .stat-icon.blue {
-            background: #eff6ff;
-        }
-
-        .stat-icon.green {
-            background: #f0fdf4;
-        }
-
-        .stat-icon.indigo {
-            background: #eef2ff;
-        }
-
-    .stat-number {
-        font-size: 1.75rem;
-        font-weight: 700;
-        letter-spacing: -.5px;
-        line-height: 1;
-        color: var(--text-1);
-        margin: 0 0 4px;
-    }
-
-    .stat-label {
-        font-size: .78rem;
-        font-weight: 500;
-        color: var(--text-2);
-        text-transform: uppercase;
-        letter-spacing: .06em;
-        margin: 0;
-    }
-
-    .stat-trend {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        font-size: .72rem;
-        font-weight: 500;
-        margin-top: 8px;
-    }
-
-    .trend-up {
-        color: var(--success);
-    }
-
-    .trend-same {
-        color: var(--text-3);
-    }
-
-    /* section label */
-    .dash-section-label {
-        font-size: .7rem;
-        font-weight: 600;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: var(--text-3);
-        margin-bottom: 12px;
-    }
-
-    /* quick actions */
-    .qa-grid {
-        display: grid;
-        grid-template-columns: repeat(2,1fr);
-        gap: 10px;
-    }
-
-    .qa-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        text-decoration: none;
-        transition: border-color .15s, box-shadow .15s, transform .15s;
-    }
-
-        .qa-card:hover {
-            border-color: var(--border-2);
-            box-shadow: var(--shadow);
-            transform: translateY(-1px);
-        }
-
-    .qa-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 15px;
-        flex-shrink: 0;
-    }
-
-    .qa-title {
-        font-size: .85rem;
-        font-weight: 600;
-        color: var(--text-1);
-        margin: 0 0 2px;
-    }
-
-    .qa-sub {
-        font-size: .75rem;
-        color: var(--text-3);
-        margin: 0;
-    }
-
-    /* sys info */
-    .sys-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: .82rem;
-    }
-
-        .sys-row:last-child {
-            border-bottom: none;
-        }
-
-    .sys-key {
-        color: var(--text-2);
-        font-weight: 500;
-    }
-
-    .sys-val {
-        font-family: 'Geist Mono',monospace;
-        font-size: .75rem;
-        color: var(--text-1);
-    }
-
-    .status-dot {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-family: 'Geist Mono',monospace;
-        font-size: .75rem;
-        color: var(--success);
-    }
-
-        .status-dot::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: currentColor;
-            box-shadow: 0 0 5px currentColor;
-            animation: pdot 2s ease-in-out infinite;
-        }
-</style>
-
-<div class="mt-4 pb-2" style="display:flex;flex-direction:column;gap:20px">
-
-    <!-- Hero -->
-    <div class="dash-hero">
-        <div class="hero-emoji">🎓</div>
-        <div style="position:relative;z-index:1">
-            <div class="hero-badge">SYSTEM VERSION 2026.1</div>
-            <h1 class="hero-title">Welcome to Academic Hub</h1>
-            <p class="hero-sub">An advanced administrative environment for lightning-fast student registration, data processing, and seamless record synchronization.</p>
-            <div class="d-flex gap-3 flex-wrap">
-                <a asp-controller="Students" asp-action="Index" class="hero-btn-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1-.022-.003c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
-                    </svg>
-                    Launch Student Directory
-                </a>
-                <a asp-action="Privacy" class="hero-btn-ghost">Read Security Policy</a>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="sp-stat-card sp-stat-card--blue">
+            <div class="sp-stat-card__icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="sp-stat-card__body">
+                <p class="sp-stat-card__label">Total Students</p>
+                <h3 class="sp-stat-card__value">@(ViewBag.TotalStudents ?? 0)</h3>
+                <span class="sp-stat-card__trend sp-stat-card__trend--up">
+                    <i class="fa-solid fa-arrow-trend-up me-1"></i>+4 this month
+                </span>
             </div>
         </div>
     </div>
 
-    <!-- Stats -->
-    <div class="stat-grid">
-        <div class="stat-card blue">
-            <div class="stat-icon blue">👥</div>
-            <p class="stat-number">@(ViewBag.TotalStudents != null ? ViewBag.TotalStudents.ToString() : "—")</p>
-            <p class="stat-label">Total Registry</p>
-            <div class="stat-trend trend-up">▲ Active enrollments</div>
-        </div>
-        <div class="stat-card green">
-            <div class="stat-icon green">⚡</div>
-            <p class="stat-number" style="color:var(--success)">Online</p>
-            <p class="stat-label">System Status</p>
-            <div class="stat-trend"><span class="status-dot">Operational</span></div>
-        </div>
-        <div class="stat-card indigo">
-            <div class="stat-icon indigo">🔒</div>
-            <p class="stat-number" style="font-size:1.3rem;padding-top:4px">Encrypted</p>
-            <p class="stat-label">Security Sync</p>
-            <div class="stat-trend trend-same">All data secured</div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="sp-stat-card sp-stat-card--indigo">
+            <div class="sp-stat-card__icon">
+                <i class="fa-solid fa-chart-bar"></i>
+            </div>
+            <div class="sp-stat-card__body">
+                <p class="sp-stat-card__label">Total Grades</p>
+                <h3 class="sp-stat-card__value">@(ViewBag.TotalGrades ?? 0)</h3>
+                <span class="sp-stat-card__trend sp-stat-card__trend--up">
+                    <i class="fa-solid fa-arrow-trend-up me-1"></i>+12 this week
+                </span>
+            </div>
         </div>
     </div>
 
-    <!-- Bottom row -->
-    <div class="row g-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="sp-stat-card sp-stat-card--teal">
+            <div class="sp-stat-card__icon">
+                <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <div class="sp-stat-card__body">
+                <p class="sp-stat-card__label">Average Score</p>
+                <h3 class="sp-stat-card__value">@(ViewBag.AverageScore?.ToString("F1") ?? "–")</h3>
+                <span class="sp-stat-card__trend sp-stat-card__trend--neutral">
+                    <i class="fa-solid fa-minus me-1"></i>Stable
+                </span>
+            </div>
+        </div>
+    </div>
 
-        <!-- Quick Actions -->
-        <div class="col-lg-5">
-            <p class="dash-section-label">Quick Actions</p>
-            <div class="qa-grid">
-                <a asp-controller="Students" asp-action="Create" class="qa-card">
-                    <div class="qa-icon" style="background:#eff6ff">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2563eb" viewBox="0 0 16 16">
-                            <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
-                        </svg>
-                    </div>
-                    <div><p class="qa-title">Add Student</p><p class="qa-sub">Register new record</p></div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="sp-stat-card sp-stat-card--amber">
+            <div class="sp-stat-card__icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="sp-stat-card__body">
+                <p class="sp-stat-card__label">Active Courses</p>
+                <h3 class="sp-stat-card__value">@(ViewBag.TotalCourses ?? 0)</h3>
+                <span class="sp-stat-card__trend sp-stat-card__trend--up">
+                    <i class="fa-solid fa-arrow-trend-up me-1"></i>+2 new
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════ BOTTOM GRID ═══════════════════ -->
+<div class="row g-4">
+
+    <!-- Recent Grade Activity -->
+    <div class="col-12 col-lg-8">
+        <div class="sp-card h-100">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-clock-rotate-left sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Recent Grade Activity</h5>
+                </div>
+                <a asp-controller="Grades" asp-action="Index" class="sp-link-muted">
+                    View all <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
-                <a asp-controller="Students" asp-action="Index" class="qa-card">
-                    <div class="qa-icon" style="background:#f0fdf4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#16a34a" viewBox="0 0 16 16">
-                            <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1-.022-.003c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
-                        </svg>
+            </div>
+            <div class="sp-card__body p-0">
+                @if (ViewBag.RecentGrades != null && ((IEnumerable<dynamic>)ViewBag.RecentGrades).Any())
+                {
+                    <div class="table-responsive">
+                        <table class="sp-table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var grade in ViewBag.RecentGrades)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="sp-table__user">
+                                                <div class="sp-avatar sp-avatar--sm">@grade.Student?.FirstName?[0]</div>
+                                                <span>@grade.Student?.FirstName @grade.Student?.LastName</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="sp-badge sp-badge--course">@grade.CourseName</span></td>
+                                        <td>
+                                            @{
+                                                var score = (double)grade.Score;
+                                                var cls = score >= 90 ? "success" : score >= 75 ? "primary" : score >= 60 ? "warning" : "danger";
+                                            }
+                                            <span class="sp-badge sp-badge--score sp-badge--@cls">@grade.Score</span>
+                                        </td>
+                                        <td class="text-muted">@grade.GradeDate.ToString("MMM d, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
                     </div>
-                    <div><p class="qa-title">View All</p><p class="qa-sub">Browse directory</p></div>
-                </a>
-                <a asp-action="Privacy" class="qa-card">
-                    <div class="qa-icon" style="background:#eef2ff">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#4f46e5" viewBox="0 0 16 16">
-                            <path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .201 0q.114-.033.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524z" />
-                        </svg>
+                }
+                else
+                {
+                    <div class="sp-empty-state">
+                        <i class="fa-solid fa-inbox fa-2x mb-3 text-muted"></i>
+                        <p class="mb-0 text-muted">No grade activity yet.</p>
                     </div>
-                    <div><p class="qa-title">Privacy</p><p class="qa-sub">Security policy</p></div>
-                </a>
-                <div class="qa-card" style="cursor:default">
-                    <div class="qa-icon" style="background:#fffbeb">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#d97706" viewBox="0 0 16 16">
-                            <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0" />
-                        </svg>
-                    </div>
-                    <div><p class="qa-title">Settings</p><p class="qa-sub">Preferences</p></div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-12 col-lg-4">
+        <div class="sp-card h-100">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-bolt sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Quick Actions</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <div class="d-grid gap-3">
+                    <a asp-controller="Students" asp-action="Create" class="sp-quick-action sp-quick-action--blue">
+                        <i class="fa-solid fa-user-plus sp-quick-action__icon"></i>
+                        <div>
+                            <div class="sp-quick-action__title">Enroll Student</div>
+                            <div class="sp-quick-action__sub">Add a new student record</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </a>
+                    <a asp-controller="Grades" asp-action="Create" class="sp-quick-action sp-quick-action--indigo">
+                        <i class="fa-solid fa-plus-circle sp-quick-action__icon"></i>
+                        <div>
+                            <div class="sp-quick-action__title">Record Grade</div>
+                            <div class="sp-quick-action__sub">Enter a new grade entry</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </a>
+                    <a asp-controller="Students" asp-action="Index" class="sp-quick-action sp-quick-action--teal">
+                        <i class="fa-solid fa-list-ul sp-quick-action__icon"></i>
+                        <div>
+                            <div class="sp-quick-action__title">All Students</div>
+                            <div class="sp-quick-action__sub">Browse the student roster</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </a>
+                    <a asp-controller="Grades" asp-action="Index" class="sp-quick-action sp-quick-action--amber">
+                        <i class="fa-solid fa-chart-line sp-quick-action__icon"></i>
+                        <div>
+                            <div class="sp-quick-action__title">Grade Report</div>
+                            <div class="sp-quick-action__sub">Review all grade entries</div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto"></i>
+                    </a>
                 </div>
             </div>
         </div>
-
-        <!-- System Info -->
-        @* <div class="col-lg-7">
-            <p class="dash-section-label">System Information</p>
-            <div class="glass-card-main" style="padding:4px 20px">
-                <div class="sys-row"><span class="sys-key">Framework</span><span class="sys-val">.NET 9 / ASP.NET Core MVC</span></div>
-                <div class="sys-row"><span class="sys-key">Architecture</span><span class="sys-val">Microservices</span></div>
-                <div class="sys-row"><span class="sys-key">Students Service</span><span class="sys-val"><span class="status-dot">:5001 running</span></span></div>
-                <div class="sys-row"><span class="sys-key">Validation</span><span class="sys-val">FluentValidation</span></div>
-                <div class="sys-row"><span class="sys-key">Mapping</span><span class="sys-val">AutoMapper</span></div>
-                <div class="sys-row"><span class="sys-key">Logging</span><span class="sys-val">Serilog (Structured)</span></div>
-                <div class="sys-row"><span class="sys-key">Health Checks</span><span class="sys-val"><span class="status-dot">/health · /health/live</span></span></div>
-                <div class="sys-row"><span class="sys-key">Server Time</span><span class="sys-val">@DateTime.Now.ToString("yyyy-MM-dd  HH:mm:ss")</span></div>
-                <div class="sys-row"><span class="sys-key">Version</span><span class="sys-val">v2026.1.0</span></div>
-            </div>
-        </div> *@
-
     </div>
+
 </div>

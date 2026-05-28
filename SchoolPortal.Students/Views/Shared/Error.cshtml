@@ -3,45 +3,33 @@
     ViewData["Title"] = "Error";
 }
 
+<div class="sp-page-header mb-4">
+    <h2 class="sp-page-header__title text-danger">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>Something went wrong
+    </h2>
+    <p class="sp-page-header__subtitle">An unexpected error occurred. Please try again or contact support.</p>
+</div>
 
-<div class="row justify-content-center mt-5">
-    <div class="col-xl-7 col-lg-8">
-        <div class="glass-card-main p-5 border-danger border-opacity-10">
-            <div class="d-flex align-items-center mb-4">
-                <span class="fs-1 me-3 text-warning">📡</span>
-                <div>
-                    <h2 class="text-black fw-bold m-0">An Error Occurred</h2>
-                    <p class="text-black-50 m-0 mt-1">The server encountered an unexpected exception runtime interruption.</p>
-                </div>
-            </div>
-
-            <div class="alert alert-danger bg-danger bg-opacity-10 border-0 text-black my-4 p-4" style="border-radius: 16px;">
-                <p class="small text-danger fw-semibold text-uppercase tracking-wider mb-2">Diagnostic Exception Payload</p>
-                
-                @if (Model.ShowRequestId)
-                {
-                    <div class="d-flex align-items-center justify-content-between bg-black bg-opacity-20 p-3 rounded-3 border border-white border-opacity-5">
-                        <span class="text-black-50 small">Active Request ID:</span>
-                        <code class="text-warning fw-bold font-monospace fs-6">@Model.RequestId</code>
-                    </div>
-                }
-                else
-                {
-                    <p class="m-0 small text-black-50">No request identifier was captured during this session runtime execution.</p>
-                }
-            </div>
-
-            <div class="bg-white bg-opacity-5 p-4 rounded-3 border border-white border-opacity-5 mb-4">
-                <h5 class="text-black fw-semibold mb-2 fs-6">Developer Insights</h5>
-                <p class="text-black-50 small m-0 leading-relaxed">
-                    Swapping to the <strong>Development</strong> environment displays detailed information about the exception that occurred. 
-                    Development environments should not be enabled for deployed applications as it can expose sensitive keys or data payload structures.
-                </p>
-            </div>
-
-            <div class="d-flex gap-2">
-                <a href="/" class="btn-neon-primary text-decoration-none text-center flex-grow-1 py-3">Return to Safe Dashboard</a>
-            </div>
+<div class="sp-card">
+    <div class="sp-card__body text-center py-5">
+        <div class="sp-error-icon mb-4">
+            <i class="fa-solid fa-circle-exclamation fa-4x text-danger opacity-75"></i>
         </div>
+
+        @if (Model?.ShowRequestId ?? false)
+        {
+            <div class="alert alert-danger d-inline-block px-4">
+                <strong>Request ID:</strong>
+                <code>@Model.RequestId</code>
+            </div>
+        }
+
+        <p class="text-muted mt-3 mb-4">
+            Use the browser's back button or navigate using the sidebar.
+        </p>
+
+        <a asp-controller="Home" asp-action="Index" class="sp-btn sp-btn--primary">
+            <i class="fa-solid fa-house me-2"></i>Back to Dashboard
+        </a>
     </div>
 </div>

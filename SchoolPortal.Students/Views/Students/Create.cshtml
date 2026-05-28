@@ -1,78 +1,116 @@
 @model Student
 
 @{
-    ViewData["Title"] = "Add Student";
+    ViewData["Title"] = "Enroll Student";
 }
 
-<div class="mb-4 mt-4">
-    <a asp-action="Index" class="btn-back">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-        </svg>
-        Back to Students
-    </a>
+<!-- Page Header -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Enroll New Student</h2>
+        <p class="sp-page-header__subtitle">Fill in the details below to register a new student.</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <a asp-action="Index" class="sp-btn sp-btn--ghost">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Students
+        </a>
+    </div>
 </div>
 
 <div class="row justify-content-center">
-    <div class="col-xl-6 col-lg-7 col-md-10">
-
-        <div class="glass-card-main">
-            <!-- Card header -->
-            <div class="px-4 py-4" style="border-bottom: 1px solid var(--border)">
-                <h2 class="section-title" style="font-size:1.15rem">Academic Registration</h2>
-                <p class="section-sub" style="font-size:0.8rem">Complete the fields below to open a new student file</p>
+    <div class="col-12 col-lg-8 col-xl-7">
+        <div class="sp-card">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-user-plus sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Student Information</h5>
+                </div>
             </div>
+            <div class="sp-card__body">
 
-            <!-- Form -->
-            <div class="p-4">
-                <form asp-action="Create">
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger bg-danger bg-opacity-10 border-0 text-white small mb-4"></div>
+                <form asp-action="Create" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="sp-validation-summary mb-4"></div>
 
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label asp-for="FirstName" class="form-label">First Name</label>
-                            <input asp-for="FirstName" class="form-control glass-input-field" placeholder="E.g. Reham" />
-                            <span asp-validation-for="FirstName" class="text-danger small mt-1 d-block"></span>
+                    <div class="row g-4">
+
+                        <!-- First Name -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="FirstName" class="form-control sp-float__input" placeholder="First Name" />
+                                <label asp-for="FirstName">
+                                    <i class="fa-solid fa-id-badge me-1"></i>First Name
+                                </label>
+                                <span asp-validation-for="FirstName" class="sp-field-error"></span>
+                            </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <label asp-for="LastName" class="form-label">Last Name</label>
-                            <input asp-for="LastName" class="form-control glass-input-field" placeholder="E.g. Abd-Elnasser" />
-                            <span asp-validation-for="LastName" class="text-danger small mt-1 d-block"></span>
+                        <!-- Last Name -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="LastName" class="form-control sp-float__input" placeholder="Last Name" />
+                                <label asp-for="LastName">
+                                    <i class="fa-solid fa-id-badge me-1"></i>Last Name
+                                </label>
+                                <span asp-validation-for="LastName" class="sp-field-error"></span>
+                            </div>
                         </div>
 
+                        <!-- Email -->
                         <div class="col-12">
-                            <label asp-for="Email" class="form-label">Official Email Address</label>
-                            <input asp-for="Email" class="form-control glass-input-field" type="email" placeholder="student@academy.edu" />
-                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                            <div class="form-floating sp-float">
+                                <input asp-for="Email" class="form-control sp-float__input" placeholder="Email" type="email" />
+                                <label asp-for="Email">
+                                    <i class="fa-regular fa-envelope me-1"></i>Email Address
+                                </label>
+                                <span asp-validation-for="Email" class="sp-field-error"></span>
+                            </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
-                            <input asp-for="DateOfBirth" class="form-control glass-input-field" type="date" />
-                            <span asp-validation-for="DateOfBirth" class="text-danger small mt-1 d-block"></span>
+                        <!-- Date of Birth -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="DateOfBirth" class="form-control sp-float__input" placeholder="Date of Birth" type="date" />
+                                <label asp-for="DateOfBirth">
+                                    <i class="fa-solid fa-cake-candles me-1"></i>Date of Birth
+                                </label>
+                                <span asp-validation-for="DateOfBirth" class="sp-field-error"></span>
+                            </div>
                         </div>
 
-                        <div class="col-md-6">
-                            <label asp-for="EnrollmentDate" class="form-label">Enrollment Date</label>
-                            <input asp-for="EnrollmentDate" class="form-control glass-input-field" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
-                            <span asp-validation-for="EnrollmentDate" class="text-danger small mt-1 d-block"></span>
+                        <!-- Enrollment Date -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="EnrollmentDate" class="form-control sp-float__input" placeholder="Enrollment Date" type="date" />
+                                <label asp-for="EnrollmentDate">
+                                    <i class="fa-regular fa-calendar-check me-1"></i>Enrollment Date
+                                </label>
+                                <span asp-validation-for="EnrollmentDate" class="sp-field-error"></span>
+                            </div>
                         </div>
+
                     </div>
 
-                    <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn-neon-primary flex-grow-1 py-2">
-                            Commit to Database
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2 justify-content-end flex-wrap">
+                        <a asp-action="Index" class="sp-btn sp-btn--ghost">
+                            <i class="fa-solid fa-xmark me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="sp-btn sp-btn--primary">
+                            <i class="fa-solid fa-user-plus me-2"></i>Enroll Student
                         </button>
-                        <a asp-action="Index" class="btn-ghost">Cancel</a>
                     </div>
+
                 </form>
+
             </div>
         </div>
-
     </div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

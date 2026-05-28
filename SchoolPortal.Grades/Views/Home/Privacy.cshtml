@@ -2,44 +2,95 @@
     ViewData["Title"] = "Privacy Policy";
 }
 
-<div class="page-header">
+<div class="sp-page-header mb-4">
     <div>
-        <h1 class="page-title">Privacy Policy</h1>
-        <p class="page-subtitle">How we handle your data</p>
+        <h2 class="sp-page-header__title">
+            <i class="fa-solid fa-shield-halved me-2 text-primary"></i>Privacy Policy
+        </h2>
+        <p class="sp-page-header__subtitle">Last updated: @DateTime.Now.ToString("MMMM yyyy")</p>
     </div>
 </div>
 
-<div class="prose-card">
-    <p class="prose-lead">
-        Your privacy is important to us. This policy describes what information GradeBook collects and how it is used.
-    </p>
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
 
-    <div class="prose-section">
-        <h2 class="prose-heading">Information We Collect</h2>
-        <p>GradeBook collects only the information you directly enter — student names, subjects, scores, and dates. No analytics or tracking is performed beyond what is required to operate the application.</p>
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-circle-info sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Overview</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <p class="text-muted">
+                    This privacy policy outlines how <strong>School Portal</strong> collects, uses, and protects
+                    personal information for students, staff, and administrators. We are committed to safeguarding
+                    the privacy of all individuals within our system.
+                </p>
+            </div>
+        </div>
+
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-database sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Data We Collect</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <ul class="sp-privacy-list">
+                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Student personal information (name, email, date of birth)</li>
+                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Enrollment and academic records</li>
+                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Grade and performance data</li>
+                    <li><i class="fa-solid fa-check-circle text-success me-2"></i>Usage logs for system access</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-lock sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">How We Protect Your Data</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <p class="text-muted">
+                    We implement industry-standard security measures including encrypted storage, secure access
+                    controls, and regular security audits to ensure all personal data is protected against
+                    unauthorised access, disclosure, or loss.
+                </p>
+            </div>
+        </div>
+
+        <div class="sp-card">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-envelope sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Contact</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <p class="text-muted mb-0">
+                    For any privacy-related queries, please contact the school administration at
+                    <a href="mailto:admin@schoolportal.edu" class="text-primary fw-500">admin@schoolportal.edu</a>.
+                </p>
+            </div>
+        </div>
+
     </div>
 
-    <div class="prose-section">
-        <h2 class="prose-heading">How We Use Your Data</h2>
-        <p>Data entered into GradeBook is used solely to display and manage grade records within the application. We do not share, sell, or transfer your data to any third parties.</p>
-    </div>
-
-    <div class="prose-section">
-        <h2 class="prose-heading">Data Storage</h2>
-        <p>All data is stored securely in the application's database. You are responsible for maintaining access credentials and controlling who can access the system.</p>
-    </div>
-
-    <div class="prose-section">
-        <h2 class="prose-heading">Contact</h2>
-        <p>If you have questions or concerns about this policy, please contact your system administrator.</p>
-    </div>
-
-    <div class="prose-footer">
-        <a asp-controller="Home" asp-action="Index" class="btn btn-outline">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
-            </svg>
-            Back to Home
-        </a>
+    <!-- Sidebar info -->
+    <div class="col-12 col-lg-4">
+        <div class="sp-card sp-card--info-panel">
+            <div class="sp-card__body text-center py-4">
+                <i class="fa-solid fa-shield-halved fa-3x text-primary mb-3"></i>
+                <h6 class="fw-600 mb-2">Your data is safe</h6>
+                <p class="text-muted small mb-0">
+                    School Portal is fully compliant with data protection regulations and never sells
+                    personal information to third parties.
+                </p>
+            </div>
+        </div>
     </div>
 </div>

@@ -4,61 +4,145 @@
     ViewData["Title"] = "Student Details";
 }
 
-<div class="mb-4 mt-4">
-    <a asp-action="Index" class="btn-back">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-        </svg>
-        Back to Students
-    </a>
+<!-- Page Header -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Student Details</h2>
+        <p class="sp-page-header__subtitle">Viewing record for @Model.FirstName @Model.LastName</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="sp-btn sp-btn--primary">
+            <i class="fa-solid fa-pen-to-square me-2"></i>Edit Record
+        </a>
+        <a asp-action="Index" class="sp-btn sp-btn--ghost ms-2">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Students
+        </a>
+    </div>
 </div>
 
-<div class="row justify-content-center">
-    <div class="col-xl-7 col-lg-8">
+<div class="row g-4">
 
-        <div class="glass-card-main">
-            <!-- Profile header -->
-            <div class="px-5 py-4 d-flex align-items-center gap-4" style="border-bottom: 1px solid var(--border)">
-                <div class="sp-avatar-lg" style="width:56px;height:56px;font-size:1.25rem">
-                    @Model.FirstName.Substring(0, 1).ToUpper()
+    <!-- Profile Card -->
+    <div class="col-12 col-lg-4">
+        <div class="sp-card sp-card--profile text-center">
+            <div class="sp-card__body py-4">
+                <div class="sp-avatar sp-avatar--xl mx-auto mb-3">
+                    @Model.FirstName[0]@Model.LastName[0]
                 </div>
-                <div>
-                    <h2 class="section-title">@Model.FirstName @Model.LastName</h2>
-                    <p class="mono mt-1">System Reference ID: #@Model.Id</p>
+                <h4 class="fw-700 mb-1">@Model.FirstName @Model.LastName</h4>
+                <p class="text-muted mb-3">
+                    <i class="fa-regular fa-envelope me-1"></i>@Model.Email
+                </p>
+                <span class="sp-badge sp-badge--success">
+                    <i class="fa-solid fa-circle-check me-1"></i>Enrolled
+                </span>
+                <hr class="my-4" />
+                <div class="sp-profile-stat">
+                    <div class="sp-profile-stat__item">
+                        <span class="sp-profile-stat__label">Student ID</span>
+                        <span class="sp-profile-stat__value">#@Model.Id</span>
+                    </div>
+                    <div class="sp-profile-stat__item">
+                        <span class="sp-profile-stat__label">Enrolled Since</span>
+                        <span class="sp-profile-stat__value">@Model.EnrollmentDate.ToString("MMM yyyy")</span>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Detail rows -->
-            <dl class="mb-0">
-                <div class="detail-row">
-                    <dt>First Name</dt>
-                    <dd>@Html.DisplayFor(model => model.FirstName)</dd>
-                </div>
-                <div class="detail-row">
-                    <dt>Last Name</dt>
-                    <dd>@Html.DisplayFor(model => model.LastName)</dd>
-                </div>
-                <div class="detail-row">
-                    <dt>Email Address</dt>
-                    <dd style="color:var(--accent)">@Html.DisplayFor(model => model.Email)</dd>
-                </div>
-                <div class="detail-row">
-                    <dt>Date of Birth</dt>
-                    <dd>@Model.DateOfBirth.ToString("MMMM dd, yyyy")</dd>
-                </div>
-                <div class="detail-row">
-                    <dt>Enrollment Date</dt>
-                    <dd><span class="pill pill-green">@Model.EnrollmentDate.ToString("MMMM dd, yyyy")</span></dd>
-                </div>
-            </dl>
+    <!-- Information Cards -->
+    <div class="col-12 col-lg-8">
 
-            <!-- Actions -->
-            <div class="px-5 py-4 d-flex gap-3" style="border-top: 1px solid var(--border)">
-                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn-neon-primary text-decoration-none flex-grow-1 py-2">
-                    Edit Profile Metadata
-                </a>
-                <a asp-action="Index" class="btn-ghost">Return to Directory</a>
+        <!-- Personal Info -->
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-circle-user sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Personal Information</h5>
+                </div>
             </div>
+            <div class="sp-card__body">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-id-badge me-2 text-primary"></i>First Name
+                            </label>
+                            <p class="sp-detail-field__value">@Model.FirstName</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-id-badge me-2 text-primary"></i>Last Name
+                            </label>
+                            <p class="sp-detail-field__value">@Model.LastName</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-regular fa-envelope me-2 text-primary"></i>Email Address
+                            </label>
+                            <p class="sp-detail-field__value">
+                                <a href="mailto:@Model.Email" class="text-primary">@Model.Email</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-cake-candles me-2 text-primary"></i>Date of Birth
+                            </label>
+                            <p class="sp-detail-field__value">@Model.DateOfBirth.ToString("MMMM d, yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollment Info -->
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-graduation-cap sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Enrollment Information</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-regular fa-calendar-check me-2 text-primary"></i>Enrollment Date
+                            </label>
+                            <p class="sp-detail-field__value">@Model.EnrollmentDate.ToString("MMMM d, yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-hashtag me-2 text-primary"></i>Student ID
+                            </label>
+                            <p class="sp-detail-field__value">#@Model.Id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="sp-btn sp-btn--primary">
+                <i class="fa-solid fa-pen-to-square me-2"></i>Edit Student
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="sp-btn sp-btn--danger">
+                <i class="fa-solid fa-trash-can me-2"></i>Delete Record
+            </a>
+            <a asp-action="Index" class="sp-btn sp-btn--ghost">
+                <i class="fa-solid fa-arrow-left me-2"></i>Back to List
+            </a>
         </div>
 
     </div>

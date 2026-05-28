@@ -4,77 +4,135 @@
     ViewData["Title"] = "Grades";
 }
 
-<div class="page-header">
-    <div class="page-header__content">
-        <div>
-            <h1 class="page-title">Grades</h1>
-            <p class="page-subtitle">Manage and track student grades</p>
-        </div>
-        <a asp-action="Create" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z"/>
-            </svg>
-            Add New Grade
+
+<!-- Page Header -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Grades</h2>
+        <p class="sp-page-header__subtitle">Track and manage all student grade records.</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <a asp-action="Create" class="sp-btn sp-btn--primary">
+            <i class="fa-solid fa-plus me-2"></i>Record Grade
         </a>
     </div>
 </div>
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>StudentName</th>
-                    <th>CourseName</th>
-                    <th>Score</th>
-                    <th>GradeDate</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Grades) {
-                <tr>
-                    <td>
-                        <div class="student-cell">
-                            <div class="student-avatar">@item.StudentName?.Substring(0, 1).ToUpper()</div>
-                            <span>@Html.DisplayFor(modelItem => item.StudentName)</span>
-                        </div>
-                    </td>
-                        <td>@Html.DisplayFor(modelItem => item.CourseName)</td>
-                    <td>
-                        @{
-                            var score = item.Score;
-                            var badgeClass = score >= 90 ? "badge-success" :
-                                             score >= 75 ? "badge-info" :
-                                             score >= 60 ? "badge-warning" : "badge-danger";
-                        }
-                        <span class="badge @badgeClass">@Html.DisplayFor(modelItem => item.Score)</span>
-                    </td>
-                    <td>@Html.DisplayFor(modelItem => item.GradeDate)</td>
-                    <td class="text-end">
-                        <div class="action-group">
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn action-btn--edit" title="Edit">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
-                                </svg>
-                            </a>
-                            <a asp-action="Details" asp-route-id="@item.Id" class="action-btn action-btn--view" title="Details">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
-                                    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
-                                </svg>
-                            </a>
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn action-btn--delete" title="Delete">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
-                                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                }
-            </tbody>
-        </table>
+<!-- Grades Card -->
+<div class="sp-card">
+    <div class="sp-card__header">
+        <div class="sp-card__header-left">
+            <i class="fa-solid fa-chart-bar sp-card__header-icon"></i>
+            <h5 class="sp-card__title">Grade Records</h5>
+            <span class="sp-badge sp-badge--count ms-2">@Model.Grades.Count()</span>
+        </div>
+        <div class="sp-card__header-right">
+            <div class="sp-search-box">
+                <i class="fa-solid fa-magnifying-glass sp-search-box__icon"></i>
+                <input id="gradeSearch" type="text" class="sp-search-box__input" placeholder="Search grades…" />
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-card__body p-0">
+        <div class="table-responsive">
+            <table class="sp-table" id="gradesTable">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Score</th>
+                        <th>Grade Date</th>
+                        <th>Notes</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var grade in Model.Grades)
+                    {
+                        var score = grade.Score;
+                        var scoreCls = score >= 90 ? "success" : score >= 75 ? "primary" : score >= 60 ? "warning" : "danger";
+                        var scoreLabel = score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : "F";
+
+                        <tr>
+                            <td>
+                                <div class="sp-table__user">
+                                    <div class="sp-avatar sp-avatar--sm sp-avatar--colored">
+                                        @grade.StudentName?[0]
+                                    </div>
+                                    <div>
+                                        <div class="fw-600">@grade.StudentName</div>
+                                        <div class="text-muted small">ID #@grade.StudentId</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="sp-badge sp-badge--course">
+                                    <i class="fa-solid fa-book me-1"></i>@grade.CourseName
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="sp-badge sp-badge--score sp-badge--@scoreCls">@grade.Score</span>
+                                    <span class="sp-grade-letter sp-grade-letter--@scoreCls">@scoreLabel</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">@grade.GradeDate.ToString("MMM d, yyyy")</td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(grade.Notes))
+                                {
+                                    <span class="sp-notes-preview" title="@grade.Notes">
+                                        @(grade.Notes.Length > 35 ? grade.Notes[..35] + "…" : grade.Notes)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="sp-table__actions">
+                                    <a asp-action="Details" asp-route-id="@grade.Id" class="sp-icon-btn sp-icon-btn--view" title="View">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@grade.Id" class="sp-icon-btn sp-icon-btn--edit" title="Edit">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@grade.Id" class="sp-icon-btn sp-icon-btn--delete" title="Delete">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Grades.Any())
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <div class="sp-empty-state">
+                                    <i class="fa-solid fa-chart-simple fa-2x mb-3 text-muted"></i>
+                                    <p class="mb-2 fw-500">No grades recorded yet</p>
+                                    <p class="text-muted small mb-3">Start by entering the first grade record.</p>
+                                    <a asp-action="Create" class="sp-btn sp-btn--primary sp-btn--sm">
+                                        <i class="fa-solid fa-plus me-2"></i>Record Grade
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+<script>
+    document.getElementById('gradeSearch').addEventListener('input', function () {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('#gradesTable tbody tr').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    });
+</script>
+}

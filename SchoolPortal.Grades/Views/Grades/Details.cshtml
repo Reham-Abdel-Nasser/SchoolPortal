@@ -1,76 +1,143 @@
-@model GradeDetailViewModel
+@* @model GradeDetailViewModel
 
 @{
     ViewData["Title"] = "Grade Details";
+    var score = Model.Score;
+    var scoreCls = score >= 90 ? "success" : score >= 75 ? "primary" : score >= 60 ? "warning" : "danger";
+    var scoreLabel = score >= 90 ? "A – Excellent" : score >= 75 ? "B – Good" : score >= 60 ? "C – Pass" : "F – Fail";
+} *@
+
+@model GradeDetailViewModel
+@{
+    ViewData["Title"] = "Grade Details";
+    var score = Model.Score;
+    var scoreCls    = score >= 90 ? "success" : score >= 75 ? "primary" : score >= 60 ? "warning" : "danger";
+    var scoreLabel  = score >= 90 ? "A – Excellent" : score >= 75 ? "B – Good" : score >= 60 ? "C – Pass" : "F – Fail";
 }
 
-<div class="page-header">
-    <div class="page-header__content">
-        <div>
-            <h1 class="page-title">Grade Details</h1>
-            <p class="page-subtitle">Full information for this grade entry</p>
-        </div>
-        <a asp-action="Index" class="btn btn-outline">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
-            </svg>
-            Back to List
+<!-- Page Header -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Grade Details</h2>
+        <p class="sp-page-header__subtitle">Viewing grade for @Model.CourseName</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="sp-btn sp-btn--primary">
+            <i class="fa-solid fa-pen-to-square me-2"></i>Edit Grade
+        </a>
+        <a asp-action="Index" class="sp-btn sp-btn--ghost ms-2">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Grades
         </a>
     </div>
 </div>
 
-<div class="details-card">
-    <div class="details-hero">
-        <div class="details-avatar">@Model?.StudentName?.Substring(0, 1).ToUpper()</div>
-        <div class="details-hero__info">
-            <h2 class="details-name">@Html.DisplayFor(model => model.StudentName)</h2>
-            <span class="details-subject">@Html.DisplayFor(model => model.CourseName)</span>
-        </div>
-        @{
-            var score = Model?.Score ?? 0;
-            var badgeClass = score >= 90 ? "badge-success" :
-                             score >= 75 ? "badge-info" :
-                             score >= 60 ? "badge-warning" : "badge-danger";
-            var letterGrade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 70 ? "C" : score >= 60 ? "D" : "F";
-        }
-        <div class="score-display @badgeClass">
-            <span class="score-value">@score</span>
-            <span class="score-letter">@letterGrade</span>
+<div class="row g-4">
+
+    <!-- Score Panel -->
+    <div class="col-12 col-lg-4">
+        <div class="sp-card sp-card--score-panel text-center">
+            <div class="sp-card__body py-4">
+                <div class="sp-score-circle sp-score-circle--@scoreCls mx-auto mb-3">
+                    <span class="sp-score-circle__value">@Model.Score</span>
+                    <span class="sp-score-circle__label">pts</span>
+                </div>
+                <h5 class="fw-700 mb-1">@scoreLabel</h5>
+                <p class="text-muted mb-3 small">Grade Record #@Model.Id</p>
+                <span class="sp-badge sp-badge--course">
+                    <i class="fa-solid fa-book me-1"></i>@Model.CourseName
+                </span>
+                <hr class="my-4" />
+                <div class="sp-profile-stat">
+                    <div class="sp-profile-stat__item">
+                        <span class="sp-profile-stat__label">Grade Date</span>
+                        <span class="sp-profile-stat__value">@Model.GradeDate.ToString("MMM d, yyyy")</span>
+                    </div>
+                    <div class="sp-profile-stat__item">
+                        <span class="sp-profile-stat__label">Student ID</span>
+                        <span class="sp-profile-stat__value">#@Model.StudentId</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="details-grid">
-        <div class="detail-item">
-            <span class="detail-label">@Html.DisplayNameFor(model => model.StudentName)</span>
-            <span class="detail-value">@Html.DisplayFor(model => model.StudentName)</span>
-        </div>
-        <div class="detail-item">
-            <span class="detail-label">@Html.DisplayNameFor(model => model.CourseName)</span>
-            <span class="detail-value">@Html.DisplayFor(model => model.CourseName)</span>
-        </div>
-        <div class="detail-item">
-            <span class="detail-label">@Html.DisplayNameFor(model => model.Score)</span>
-            <span class="detail-value">@Html.DisplayFor(model => model.Score)</span>
-        </div>
-        <div class="detail-item">
-            <span class="detail-label">@Html.DisplayNameFor(model => model.GradeDate)</span>
-            <span class="detail-value">@Html.DisplayFor(model => model.GradeDate)</span>
-        </div>
-    </div>
+    <!-- Detail Fields -->
+    <div class="col-12 col-lg-8">
 
-    <div class="form-actions">
-        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
-            </svg>
-            Edit
-        </a>
-        <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
-                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
-            </svg>
-            Delete
-        </a>
+        <div class="sp-card mb-4">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-chart-bar sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Grade Information</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-book me-2 text-primary"></i>Course Name
+                            </label>
+                            <p class="sp-detail-field__value">@Model.CourseName</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-star me-2 text-primary"></i>Score
+                            </label>
+                            <p class="sp-detail-field__value">
+                                <span class="sp-badge sp-badge--score sp-badge--@scoreCls">@Model.Score / 100</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-regular fa-calendar me-2 text-primary"></i>Grade Date
+                            </label>
+                            <p class="sp-detail-field__value">@Model.GradeDate.ToString("MMMM d, yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="sp-detail-field">
+                            <label class="sp-detail-field__label">
+                                <i class="fa-solid fa-user me-2 text-primary"></i>Student ID
+                            </label>
+                            <p class="sp-detail-field__value">
+                                <a asp-controller="Students" asp-action="Details" asp-route-id="@Model.StudentId" class="text-primary">
+                                    #@Model.StudentId – @Model.StudentName 
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                    {
+                        <div class="col-12">
+                            <div class="sp-detail-field">
+                                <label class="sp-detail-field__label">
+                                    <i class="fa-solid fa-note-sticky me-2 text-primary"></i>Notes
+                                </label>
+                                <p class="sp-detail-field__value">@Model.Notes</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="sp-btn sp-btn--primary">
+                <i class="fa-solid fa-pen-to-square me-2"></i>Edit Grade
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="sp-btn sp-btn--danger">
+                <i class="fa-solid fa-trash-can me-2"></i>Delete Grade
+            </a>
+            <a asp-action="Index" class="sp-btn sp-btn--ghost">
+                <i class="fa-solid fa-arrow-left me-2"></i>Back to List
+            </a>
+        </div>
+
     </div>
 </div>
+

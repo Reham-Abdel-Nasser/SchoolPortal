@@ -1,79 +1,116 @@
 @model GradeFormViewModel
 
 @{
-    ViewData["Title"] = "Add Grade";
+    ViewData["Title"] = "Record Grade";
 }
 
-<div class="page-header">
-    <div class="page-header__content">
-        <div>
-            <h1 class="page-title">Add Grade</h1>
-            <p class="page-subtitle">Enter new grade information below</p>
-        </div>
-        <a asp-action="Index" class="btn btn-outline">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
-            </svg>
-            Back to List
+<!-- Page Header -->
+<div class="sp-page-header mb-4">
+    <div>
+        <h2 class="sp-page-header__title">Record New Grade</h2>
+        <p class="sp-page-header__subtitle">Enter the details for a new grade entry.</p>
+    </div>
+    <div class="sp-page-header__actions">
+        <a asp-action="Index" class="sp-btn sp-btn--ghost">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Grades
         </a>
     </div>
 </div>
 
-<div class="form-card">
-    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-    {
-        <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="flex-shrink-0">
-                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
-            </svg>
-            <div>@Model.ErrorMessage</div>
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8 col-xl-7">
+        <div class="sp-card">
+            <div class="sp-card__header">
+                <div class="sp-card__header-left">
+                    <i class="fa-solid fa-plus-circle sp-card__header-icon"></i>
+                    <h5 class="sp-card__title">Grade Information</h5>
+                </div>
+            </div>
+            <div class="sp-card__body">
+
+                <form asp-action="Create" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="sp-validation-summary mb-4"></div>
+
+                    <div class="row g-4">
+
+                        <!-- Student -->
+                        <div class="col-12">
+                            <div class="form-floating sp-float">
+                                <select asp-for="StudentId" asp-items="ViewBag.StudentId" class="form-select sp-float__input">
+                                    <option value="">— Select Student —</option>
+                                </select>
+                                <label asp-for="StudentId">
+                                    <i class="fa-solid fa-user me-1"></i>Student
+                                </label>
+                                <span asp-validation-for="StudentId" class="sp-field-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Course Name -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="CourseName" class="form-control sp-float__input" placeholder="Course Name" />
+                                <label asp-for="CourseName">
+                                    <i class="fa-solid fa-book me-1"></i>Course Name
+                                </label>
+                                <span asp-validation-for="CourseName" class="sp-field-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Score -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="Score" class="form-control sp-float__input" placeholder="Score" type="number" min="0" max="100" step="0.01" />
+                                <label asp-for="Score">
+                                    <i class="fa-solid fa-star me-1"></i>Score (0–100)
+                                </label>
+                                <span asp-validation-for="Score" class="sp-field-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Grade Date -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-floating sp-float">
+                                <input asp-for="GradeDate" class="form-control sp-float__input" placeholder="Grade Date" type="date" />
+                                <label asp-for="GradeDate">
+                                    <i class="fa-regular fa-calendar me-1"></i>Grade Date
+                                </label>
+                                <span asp-validation-for="GradeDate" class="sp-field-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="col-12">
+                            <div class="form-floating sp-float">
+                                <textarea asp-for="Notes" class="form-control sp-float__input sp-float__textarea" placeholder="Notes"></textarea>
+                                <label asp-for="Notes">
+                                    <i class="fa-solid fa-note-sticky me-1"></i>Notes (optional)
+                                </label>
+                                <span asp-validation-for="Notes" class="sp-field-error"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2 justify-content-end flex-wrap">
+                        <a asp-action="Index" class="sp-btn sp-btn--ghost">
+                            <i class="fa-solid fa-xmark me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="sp-btn sp-btn--primary">
+                            <i class="fa-solid fa-plus me-2"></i>Record Grade
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
         </div>
-    }
-
-    <form asp-action="Create">
-        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-
-        <div class="form-grid">
-            <div class="form-group">
-                <label asp-for="StudentId" class="form-label"></label>
-                <select asp-for="StudentId" asp-items="Model.StudentOptions" class="form-select form-control">
-                    <option value="">-- Select a student --</option>
-                </select>
-                <span asp-validation-for="StudentId" class="invalid-feedback field-error"></span>
-
-            </div>
-
-            <div class="form-group">
-                <label asp-for="CourseName" class="form-label"></label>
-                <input asp-for="CourseName" class="form-control" placeholder="Enter subject" />
-                <span asp-validation-for="CourseName" class="field-error"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Score" class="form-label"></label>
-                <input asp-for="Score" class="form-control" placeholder="0 – 100" />
-                <span asp-validation-for="Score" class="field-error"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="GradeDate" class="form-label"></label>
-                <input asp-for="GradeDate" class="form-control" />
-                <span asp-validation-for="GradeDate" class="field-error"></span>
-            </div>
-        </div>
-
-        <div class="form-actions">
-            <a asp-action="Index" class="btn btn-outline">Cancel</a>
-            <button type="submit" class="btn btn-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
-                </svg>
-                Save Grade
-            </button>
-        </div>
-    </form>
+    </div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
 }
