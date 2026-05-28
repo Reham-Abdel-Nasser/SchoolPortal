@@ -13,6 +13,10 @@
             <i class="fa-solid fa-trash-can me-2"></i>Delete Grade
         </h2>
         <p class="sp-page-header__subtitle">This action is permanent and cannot be undone.</p>
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-warning small py-2 mb-3 mx-auto" style="max-width: 380px;">@Model.ErrorMessage</div>
+        }
     </div>
     <div class="sp-page-header__actions">
         <a asp-action="Index" class="sp-btn sp-btn--ghost">
